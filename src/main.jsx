@@ -394,15 +394,15 @@ function NetworkCanvas() {
       </button>
 
       <nav className="glass services" id="expertises" aria-label="Expertises">
-        <a className="svc s1" href={sitePath("/expertises/#reseaux")}><span className="n">01</span><span className="t">Réseaux &amp;<br />infrastructures</span><span className="go"><Icon /></span></a>
+        <a className="svc s1" href={sitePath("/expertises/#reseaux")}><span className="n">01</span><span className="t">Réseaux &amp; <br />infrastructures</span><span className="go"><Icon /></span></a>
         <i className="sep a" />
-        <a className="svc s2" href={sitePath("/expertises/#datacenter")}><span className="n">02</span><span className="t">Datacenter &amp;<br />virtualisation</span><span className="go"><Icon /></span></a>
+        <a className="svc s2" href={sitePath("/expertises/#datacenter")}><span className="n">02</span><span className="t">Datacenter &amp; <br />virtualisation</span><span className="go"><Icon /></span></a>
         <i className="sep b" />
         <a className="svc s3 one-line" href={sitePath("/expertises/#cyber")}><span className="n">03</span><span className="t">Cybersécurité</span><span className="go"><Icon /></span></a>
         <i className="sep c" />
-        <a className="svc s4" href={sitePath("/expertises/#batiments")}><span className="n">04</span><span className="t">Sécurité électronique<br />&amp; bâtiments</span><span className="go"><Icon /></span></a>
+        <a className="svc s4" href={sitePath("/expertises/#batiments")}><span className="n">04</span><span className="t">Sécurité électronique <br />&amp; bâtiments</span><span className="go"><Icon /></span></a>
         <i className="sep d" />
-        <a className="all" href={sitePath("/secteurs/")} id="secteurs"><span className="plus2"><Icon name="plus" /></span><span className="txt">Tous nos<br />secteurs</span></a>
+        <a className="all" href={sitePath("/secteurs/")} id="secteurs"><span className="plus2"><Icon name="plus" /></span><span className="txt">Tous nos <br />secteurs</span></a>
       </nav>
 
       <footer className="foot">
@@ -741,7 +741,8 @@ function App() {
       const nextPath = resolvePath(url.pathname);
       if (!["/","/a-propos","/expertises","/secteurs","/partenaires","/contact"].includes(nextPath)) return;
       event.preventDefault();
-      if (nextPath !== path) { window.history.pushState(null, "", url.pathname); setPath(nextPath); window.scrollTo({top:0,behavior:"auto"}); }
+      if (nextPath !== path) { window.history.pushState(null, "", url.pathname + url.hash); setPath(nextPath); window.scrollTo({top:0,behavior:"auto"});
+        if (url.hash) window.setTimeout(() => document.getElementById(url.hash.slice(1))?.scrollIntoView(), 60); }
     };
     window.addEventListener("popstate", onPopState);
     document.addEventListener("click", onClick);
