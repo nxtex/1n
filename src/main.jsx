@@ -41,7 +41,16 @@ function sitePath(path) {
 
 // Photos affichées (et téléchargées) sur téléphone uniquement.
 function Photo({ name, alt = "", className = "" }) {
-  return <picture className={"mobile-photo " + className}>
+  const ref = useRef(null);
+  useEffect(() => {
+    const element = ref.current;
+    const show = () => element.classList.add("is-seen");
+    if (!("IntersectionObserver" in window)) { show(); return undefined; }
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { show(); observer.disconnect(); } });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return <picture ref={ref} className={"mobile-photo " + className}>
     <source media="(max-width: 600px)" srcSet={sitePath("/images/" + name + ".webp")} />
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt={alt} />
   </picture>;
