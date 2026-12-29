@@ -380,13 +380,13 @@ function NetworkCanvas() {
       <section className="hero" id="accueil">
         <p className="eyebrow">Infrastructures &amp; solutions TIC</p>
         <h1><span className="ln"><span>Des infrastructures</span></span><span className="ln"><span>pour demain.</span></span></h1>
+        <Photo name="accueil" className="photo-hero" alt="Baies de serveurs avec câblage réseau bleu" />
         <p className="lede">Concevoir, déployer et accompagner des infrastructures performantes, sécurisées et évolutives.</p>
         <div className="actions">
           <a className="btn-round" href={sitePath("/expertises/")} aria-label="Découvrir nos expertises"><Icon /></a>
           <a className="label" href={sitePath("/expertises/")}>Découvrir nos expertises</a>
 
         </div>
-        <Photo name="accueil" className="photo-hero" alt="Baies de serveurs avec câblage réseau bleu" />
         <div className="scroll" aria-label="Défiler vers le bas">
           <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M14 7.5v12M9.5 15l4.5 4.5 4.5-4.5"/></svg>
           <span>SCROLL</span>
