@@ -1033,6 +1033,6 @@ body:has(.global-nav) .expertise-page .expertise-hero{padding-top:0}
 /* Accueil mobile : photo remontée contre le titre */
 @media(max-width:600px){
   .page .hero h1{position:relative;left:0;top:0;z-index:1}
-  .page .hero>.mobile-photo{margin-top:-56px}
+  .page .hero>.mobile-photo{margin-top:-28px}
   .page .hero>.mobile-photo img{aspect-ratio:6/5;object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 20%);mask-image:linear-gradient(transparent,#000 20%)}
 }
