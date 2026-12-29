@@ -1030,3 +1030,9 @@ body:has(.global-nav) .expertise-page .expertise-hero{padding-top:0}
   .mobile-photo.is-seen img{opacity:1;transform:none}
 }
 @media(max-width:600px){.original-sector-grid:has(.original-sector:first-child .mobile-photo)>.original-sector:last-child{grid-column:1/-1}}
+/* Accueil mobile : photo remontée contre le titre */
+@media(max-width:600px){
+  .page .hero h1{position:relative;left:0;top:0;z-index:1}
+  .page .hero>.mobile-photo{margin-top:-56px}
+  .page .hero>.mobile-photo img{aspect-ratio:6/5;object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 20%);mask-image:linear-gradient(transparent,#000 20%)}
+}
