@@ -987,15 +987,46 @@ body:has(.global-nav) .expertise-page .expertise-hero{padding-top:0}
 /* Photos : téléphone uniquement */
 .mobile-photo{display:none}
 @media(max-width:600px){
-  .mobile-photo{display:block;width:100%;margin:22px 0 0;grid-column:1/-1}
-  .mobile-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 16px 36px rgba(7,20,46,.12)}
-  .mobile-photo.photo-hero img{aspect-ratio:4/3;object-position:50% 80%}
-  .expertise-domain>.mobile-photo{margin:0 0 20px}
-  .expertise-domain>.mobile-photo img{aspect-ratio:16/9;border-radius:14px}
-  .original-sector>.mobile-photo{margin:14px 0 0}
-  .original-sector>.mobile-photo img{aspect-ratio:3/2;border-radius:14px}
-  .expertise-domain{scroll-margin-top:96px}
+  .mobile-photo{display:block;margin:24px 0 0;grid-column:1/-1}
+  .mobile-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  /* Pleine largeur : fondu en haut, bas net */
+  .page .hero>.mobile-photo,.sub-hero>.mobile-photo,.partners-page .sub-hero>.mobile-photo{width:auto;max-width:none}
+  .page .hero>.mobile-photo{margin:6px -16px 0;align-self:stretch}
+  .page .hero>.mobile-photo img{aspect-ratio:1/1;object-position:50% 80%;-webkit-mask-image:linear-gradient(transparent,#000 28%);mask-image:linear-gradient(transparent,#000 28%)}
+  .sub-hero>.mobile-photo{margin:20px -22px 0}
+  .sub-hero>.mobile-photo img{-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+  /* Notre méthode : les étapes chevauchent la photo */
+  .original-content>.mobile-photo{margin:22px -22px 0}
+  .original-method-grid{position:relative;z-index:1}
+  .mobile-photo+.original-method-grid{margin-top:-48px!important}
+  .mobile-photo+.original-method-grid article{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  /* Expertises : photo en tête de carte */
+  .expertise-domain{overflow:hidden;scroll-margin-top:96px}
+  .expertise-domain>.mobile-photo{margin:-24px -20px 22px}
+  .expertise-domain>.mobile-photo img{aspect-ratio:3/2}
+  /* Secteurs : tuiles sur deux colonnes, photo en fond quand elle existe */
+  .original-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .original-sector{min-height:128px!important;padding:16px!important;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .original-sector h2{font-size:17px!important;line-height:1.2!important;overflow-wrap:anywhere;margin:0!important}
+  .original-sector:has(.mobile-photo){grid-column:1/-1;position:relative;overflow:hidden;min-height:210px!important;isolation:isolate}
+  .original-sector>.mobile-photo{position:absolute;inset:0;margin:0;z-index:-1}
+  .original-sector>.mobile-photo img{height:100%;aspect-ratio:auto}
+  .original-sector:has(.mobile-photo)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,20,46,.82),rgba(7,20,46,.25))}
+  .original-sector:has(.mobile-photo)>*{color:#fff!important}
+  /* Contact : les coordonnées chevauchent la photo */
+  .contact-page-layout{gap:0!important}
+  .contact-page-layout>.mobile-photo{margin:0 -22px}
+  .contact-page-layout>.mobile-photo img{-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+  .contact-page-side{position:relative;z-index:1;margin-top:-56px}
+  .contact-page-card{background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  .contact-page-form{margin-top:18px}
+  /* Carte Smart Network */
   .page .synotec-card .thumb{background:url('/images/synotec.webp') center/cover}
   .page .synotec-card .thumb::before,.page .synotec-card .thumb::after{content:none}
 }
-@media(max-width:600px){.contact-page-layout>.mobile-photo{margin:0}}
+/* Apparition douce au défilement */
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+  .mobile-photo img{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .mobile-photo.is-seen img{opacity:1;transform:none}
+}
+@media(max-width:600px){.original-sector-grid:has(.original-sector:first-child .mobile-photo)>.original-sector:last-child{grid-column:1/-1}}
