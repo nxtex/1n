@@ -39,6 +39,14 @@ function sitePath(path) {
   return normalizedBase + path.replace(/^\/+/, "");
 }
 
+// Photos affichées (et téléchargées) sur téléphone uniquement.
+function Photo({ name, alt = "", className = "" }) {
+  return <picture className={"mobile-photo " + className}>
+    <source media="(max-width: 600px)" srcSet={sitePath("/images/" + name + ".webp")} />
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt={alt} />
+  </picture>;
+}
+
 function SiteHeader({ active = "" }) {
   const [open, setOpen] = useState(false);
   const links = [
@@ -378,6 +386,7 @@ function NetworkCanvas() {
           <a className="label" href={sitePath("/expertises/")}>Découvrir nos expertises</a>
 
         </div>
+        <Photo name="accueil" className="photo-hero" alt="Baies de serveurs avec câblage réseau bleu" />
         <div className="scroll" aria-label="Défiler vers le bas">
           <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M14 7.5v12M9.5 15l4.5 4.5 4.5-4.5"/></svg>
           <span>SCROLL</span>
@@ -451,6 +460,7 @@ function AboutPage({ embedded = false }) {
         <a href="#partenaire-unique">Un partenaire unique <span>↘</span></a>
         <a href={sitePath("/contact/")}>Parlons de votre projet <span>↗</span></a>
       </nav>
+      <Photo name="a-propos" alt="Deux ingénieurs consultant un plan réseau sur tablette" />
     </section>
     <section className="original-content" id="qui-nous-sommes">
       <p className="sub-eyebrow">One Network</p>
@@ -468,6 +478,7 @@ function AboutPage({ embedded = false }) {
     <section className="original-content" id="notre-maniere">
       <p className="sub-eyebrow">À vos côtés</p>
       <h2>Notre manière de travailler.</h2>
+      <Photo name="methode" alt="Technicien branchant des câbles réseau dans une baie" />
       <div className="original-method-grid">
         <article><span>01</span><h3>Comprendre</h3><p>Comprendre vos priorités avant de proposer une solution.</p></article>
         <article><span>02</span><h3>Adapter</h3><p>Adapter les choix techniques à votre environnement.</p></article>
@@ -493,7 +504,7 @@ function SectorsPage() {
       <p className="sub-intro">Nous accompagnons les entreprises, les acteurs industriels et les institutions dans la conception, le déploiement et la maintenance de leurs infrastructures.</p>
     </section>
     <section className="original-sector-grid" aria-label="Nos secteurs d’activité">
-      {sectors.map((sector, index) => <article className="original-sector" key={sector}><span>{String(index + 1).padStart(2, "0")}</span><h2>{sector}</h2></article>)}
+      {sectors.map((sector, index) => <article className="original-sector" key={sector}><span>{String(index + 1).padStart(2, "0")}</span><h2>{sector}</h2>{sector === "Entreprises" && <Photo name="entreprises" />}</article>)}
     </section>
     <p className="original-section-link"><a href={sitePath("/expertises/")}>Découvrir nos expertises <span>↗</span></a></p>
   </main></>;
@@ -530,6 +541,7 @@ function ContactPage() {
       <p>Nouvelle installation, modernisation d’un site ou évolution de vos infrastructures : contactez-nous pour échanger sur vos besoins.</p>
     </section>
     <section className="contact-page-layout" aria-label="Coordonnées et formulaire de contact">
+      <Photo name="contact" />
       <aside className="contact-page-side">
         <div className="contact-page-card">
           <span className="contact-page-label">E-mail</span>
@@ -629,6 +641,7 @@ function ExpertisePage({ embedded = false, includeContact = true }) {
 
     <section className="expertise-domains" aria-label="Domaines d’expertise">
       {domains.map((domain, index) => <article className={'expertise-domain expertise-reveal' + (index === 3 ? ' domain-four' : '')} id={domain.id} key={domain.id}>
+        <Photo name={domain.id} />
         <div className="expertise-domain-heading">
           <span className="expertise-domain-icon" aria-hidden="true">{domain.icon}</span>
           <div><span className="expertise-domain-number">{domain.number} / 05</span><h2>{domain.title}</h2></div>
@@ -636,6 +649,7 @@ function ExpertisePage({ embedded = false, includeContact = true }) {
         <ul>{domain.items.map((item) => <li key={item}>{item}</li>)}</ul>
       </article>)}
       <article className="expertise-domain expertise-domain-wide expertise-reveal" id="batiments">
+        <Photo name="batiments" />
         <div className="expertise-domain-heading">
           <span className="expertise-domain-icon" aria-hidden="true">⌂</span>
           <div><span className="expertise-domain-number">05 / 05</span><h2>Sûreté et automatisation des bâtiments</h2></div>
@@ -701,7 +715,7 @@ function PartnersPage() {
     ]},
   ];
   return <main className="subpage original-page partners-page">
-    <section className="sub-hero"><p className="sub-eyebrow">Partenaires</p><h1>Un écosystème<br />de confiance.</h1><p className="sub-intro">Un ensemble de technologies complémentaires pour concevoir des infrastructures adaptées à chaque environnement.</p></section>
+    <section className="sub-hero"><p className="sub-eyebrow">Partenaires</p><h1>Un écosystème<br />de confiance.</h1><p className="sub-intro">Un ensemble de technologies complémentaires pour concevoir des infrastructures adaptées à chaque environnement.</p><Photo name="partenaires" /></section>
     <section className="partners-ecosystem">
       <div className="partners-ecosystem-intro"><p className="sub-eyebrow">Notre écosystème technologique</p><h2>Les technologies au service<br/>de vos projets.</h2><p>Notre approche multi-constructeurs permet d’étudier les solutions selon vos objectifs, vos contraintes et votre environnement technique.</p></div>
       {groups.map(group => <section className="partners-brand-group" key={group.number} aria-labelledby={"partners-group-" + group.number}>

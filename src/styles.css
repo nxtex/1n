@@ -983,3 +983,19 @@ body:has(.global-nav) .expertise-page .expertise-hero{padding-top:0}
   .page .actions .btn-round{background:none;border:0;box-shadow:none;color:#fff}
   .page .synotec-card .synotec-mark{display:none}
 }
+
+/* Photos : téléphone uniquement */
+.mobile-photo{display:none}
+@media(max-width:600px){
+  .mobile-photo{display:block;width:100%;margin:22px 0 0;grid-column:1/-1}
+  .mobile-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 16px 36px rgba(7,20,46,.12)}
+  .mobile-photo.photo-hero img{aspect-ratio:1/1;object-position:50% 100%}
+  .expertise-domain>.mobile-photo{margin:0 0 20px}
+  .expertise-domain>.mobile-photo img{aspect-ratio:16/9;border-radius:14px}
+  .original-sector>.mobile-photo{margin:14px 0 0}
+  .original-sector>.mobile-photo img{aspect-ratio:3/2;border-radius:14px}
+  .expertise-domain{scroll-margin-top:96px}
+  .page .synotec-card .thumb{background:url('/images/synotec.webp') center/cover}
+  .page .synotec-card .thumb::before,.page .synotec-card .thumb::after{content:none}
+}
+@media(max-width:600px){.contact-page-layout>.mobile-photo{margin:0}}
