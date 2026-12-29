@@ -956,3 +956,30 @@ body:has(.global-nav) .expertise-page .expertise-hero{padding-top:0}
 .brand-abb{color:#e52c38;font-weight:900}
 .partners-logo-note{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(8,21,47,.1);font-size:12px;line-height:1.7;color:rgba(8,21,47,.55)}
 @media(max-width:700px){.partners-ecosystem{padding:8px 20px 48px}.partners-ecosystem-intro{margin-bottom:32px}.partners-brand-group{padding:22px 0 25px}.partners-brand-heading{gap:10px;margin-bottom:18px}.partners-brand-list{gap:15px 20px}.partners-brand{font-size:19px;min-height:32px}.brand-generalcable{font-size:14px}.brand-eset{font-size:17px}.partners-logo-note{font-size:11px}}
+
+/* Téléphone : rendre les zones cliquables évidentes, sans changer la direction artistique */
+@media(max-width:600px){
+  .page .hero{padding-top:76px}
+  .page .actions{position:relative;left:0;top:0;flex-wrap:nowrap;display:flex;align-items:center;width:100%;min-height:58px;gap:0}
+  .page .actions .label{margin:0;flex:1;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 56px 0 20px;border-radius:999px;background:#07142e;color:#fff;font-size:16px;font-weight:500;box-shadow:0 14px 30px rgba(7,20,46,.22)}
+  .page .actions .btn-round{position:absolute;right:7px;top:7px;width:44px;height:44px;z-index:1;pointer-events:none;margin:0}
+  .page .services{display:flex!important;flex-direction:column;gap:10px;height:auto!important;padding:14px!important}
+  .page .services .sep{display:none}
+  .page .services .svc{position:static!important;inset:auto!important;width:100%!important;height:auto!important;display:grid;grid-template-columns:30px 1fr 42px;align-items:center;gap:10px;min-height:72px;padding:12px 12px 12px 14px;border:1px solid rgba(49,88,206,.22);border-radius:18px;background:rgba(255,255,255,.78)}
+  .page .services .svc>span{position:static!important;margin:0!important}
+  .page .services .svc .t br{display:none}
+  .page .services .svc .go{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#3158ce;color:#fff}
+  .page .services .svc:active{background:#e8edfb;transform:scale(.98)}
+  .page .services .all{position:static!important;width:100%!important;height:auto!important;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:1.5px solid #3158ce;border-radius:999px;color:#3158ce}
+  .page .services .all br{display:none}
+  .page .services .all .plus2{display:none}
+  .page .services .all::after{content:"→"}
+  .page .foot .brand b{color:#07142e}
+}
+/* Téléphone : flèches simples, sans ronds */
+@media(max-width:600px){
+  .page .services .svc .go{background:none;border:0;box-shadow:none;color:#3158ce}
+  .page .services .svc .go svg{width:22px;height:22px}
+  .page .actions .btn-round{background:none;border:0;box-shadow:none;color:#fff}
+  .page .synotec-card .synotec-mark{display:none}
+}
