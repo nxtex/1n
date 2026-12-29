@@ -408,7 +408,7 @@ function NetworkCanvas() {
         <span className="synotec-kicker">L’ÉCOSYSTÈME ONE NETWORK</span>
         <h2>Smart Network<br />Security Solutions</h2>
         <span className="sub">En savoir plus <span aria-hidden="true">↗</span></span>
-        <span className="bar" />
+        <span className="bar" style={{ color: "#E10600" }} />
       </button>
 
       <nav className="glass services" id="expertises" aria-label="Expertises">
