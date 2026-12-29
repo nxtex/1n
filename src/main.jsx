@@ -506,6 +506,7 @@ function AboutPage({ embedded = false }) {
 
 function SectorsPage() {
   const sectors = ["Entreprises", "Industrie", "Administrations", "Santé", "Éducation", "Banque et finance", "Commerce et distribution", "Énergie et services aux collectivités", "Hôtellerie", "Infrastructures et construction"];
+  const sectorPhotos = ["entreprises", "industrie", "administrations", "sante", "education", "banque", "commerce", "energie", "hotellerie", "construction"];
   return <><main id="secteurs-detail" className="subpage original-page">
     <section className="sub-hero">
       <p className="sub-eyebrow">Secteurs</p>
@@ -513,7 +514,7 @@ function SectorsPage() {
       <p className="sub-intro">Nous accompagnons les entreprises, les acteurs industriels et les institutions dans la conception, le déploiement et la maintenance de leurs infrastructures.</p>
     </section>
     <section className="original-sector-grid" aria-label="Nos secteurs d’activité">
-      {sectors.map((sector, index) => <article className="original-sector" key={sector}><span>{String(index + 1).padStart(2, "0")}</span><h2>{sector}</h2>{sector === "Entreprises" && <Photo name="entreprises" />}</article>)}
+      {sectors.map((sector, index) => <article className="original-sector" key={sector}><span>{String(index + 1).padStart(2, "0")}</span><h2>{sector}</h2><Photo name={sectorPhotos[index]} /></article>)}
     </section>
     <p className="original-section-link"><a href={sitePath("/expertises/")}>Découvrir nos expertises <span>↗</span></a></p>
   </main></>;
